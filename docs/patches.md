@@ -93,7 +93,7 @@ configured answerers; without an available answerer, the request fails closed.
 
 | 引擎版本 | 状态 | 说明 |
 |---|---|---|
-| **`0.2.2-rc.1`** | **✅ 已适配** | **当前唯一实测基线。App 1.2.0 自带的就是这一版** |
+| **`0.2.2-rc.1`** | **✅ 已适配** | **当前唯一实测基线。App 1.6.1 自带的仍是这一版（引擎包没换，只换了 App）** |
 | 其他 0.2.x | ⚠️ 未适配 | 引擎版本一变，还原会被拒绝并提示「别点一键注入，可能崩引擎」 |
 | 0.3.x 及以上 | ❌ 装不上 | `package.json` 的 `engines.dsh` 拦着，`dsh plugin add` 直接报 incompatible |
 
