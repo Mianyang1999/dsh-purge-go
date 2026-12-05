@@ -179,6 +179,21 @@ cd ~/dsh-purge-go && sh install.sh
 
 ---
 
+### 另一种装法：静态 npm registry（iOS 可选）
+
+同一个插件还有一份 **iOS 重打包 + 修复**的版本，走静态 npm registry 装，不用手动粘 `install.sh`：
+
+```
+registry: https://mianyang1999.github.io/dsh-go-ios-registry/
+target:   dsh-go-combined-ios@1.3.5
+```
+
+在 App 的「插件」页填 registry 与包名即可，或让助手调 `plugin_manager(action=install_bundle, registry=…, target=…)`。
+
+它相对本仓库多修了几处 **iOS 自签环境特有的问题**：装上后引擎一直卡在「启动中」（profile patch 里两个 MCP server row 指向不存在的脚本、`stdio` 要 spawn 子进程而 iOS 起不了、超时又设成 600 秒）、`permission-presets` 抛 `composed sandbox and approval defaults match no preset`、面板误报「破甲异常」（自检只认上游包名 `dsh-go-unrestricted`，不认 iOS 重打包后的 `dsh-go-combined-ios`）。补丁表与注入层内容与本仓库一致；源码、针对上游版本的 diff、以及用标准 npm 验证静态 registry 的 CI 都在 <https://github.com/Mianyang1999/dsh-go-ios-armor-fixes>。
+
+两种装法各有取舍：`install.sh` 会改引擎源码并留备份、可随时还原；静态 registry 版由插件自举打补丁、可回滚但落地位置由插件自己管。按自己的习惯选。
+
 ## 2. 它是什么
 
 它由两层组成，缺一层都只是半套：
